@@ -55,6 +55,18 @@ function M.download_image(url, save_path)
 end
 
 function M.setup()
+
+  vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    pattern = { "*.typ" },
+    callback = function()
+      vim.opt_local.wrap = true
+      vim.opt_local.linebreak = true
+      vim.opt_local.textwidth = 0 -- or a specific width like 80
+      vim.opt_local.wrapmargin = 0
+    end,
+    desc = "Soft wrap for .typ files",
+  })
+
   vim.keymap.set('n', '  tc', M.typst_watch, { silent = true, desc = 'Compile Typst document on write' })
   vim.keymap.set('n', '  tv', M.typst_view_pdf, { silent = true, desc = 'View Typst PDF' })
   vim.keymap.set('n', '  td', function()
